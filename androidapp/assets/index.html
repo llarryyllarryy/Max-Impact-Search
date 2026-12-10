@@ -749,14 +749,14 @@ body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-ban
       <div class="icon">🌳</div>
       <div>
         <h3>Environmental Protection</h3>
-        <p>Support for projects that <a href="https://de.blog.ecosia.org/ecosia-finanzberichte-baumplanzbelege/" target="_blank" rel="noopener">rebuild forests</a> and fund <a href="https://oceanhero.today/about-us/certificates" target="_blank" rel="noopener">ocean rescue</a></p>
+        <p>Support for projects that <a href="https://de.blog.ecosia.org/ecosia-finanzberichte-baumplanzbelege/" target="_blank" rel="noopener">rebuild forests</a> and fund <a href="https://oceanhero.today/about-us/certificates" target="_blank" rel="noopener">ocean rescue</a> as well as <a href="https://panda-search.org/#faq" target="_blank">animal protection</a></p>
       </div>
     </div>
     <div class="partner-card reveal" style="transition-delay:.1s">
       <div class="icon">📚</div>
       <div>
         <h3>Education for Kids</h3>
-        <p><a href="https://rapusia.org/projects/" target="_blank" rel="noopener">Financing school materials</a> and <a href="https://good-search.org/about/projekte/" target="_blank" rel="noopener">opportunities for education</a> in developing countries.</p>
+        <p><a href="https://rapusia.org/projects/" target="_blank" rel="noopener">Financing school materials</a> and opportunities for education in developing countries.</p>
       </div>
     </div>
   </div>
@@ -790,7 +790,7 @@ body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-ban
       </div>
       <div class="stat">
         <svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="45"/><circle class="ring-fg" cx="50" cy="50" r="45"/></svg>
-        <div class="num" data-target="4">0</div><div class="label">core causes supported</div>
+        <div class="num" data-target="5">0</div><div class="label">core causes supported</div>
       </div>
     </div>
   </div>
@@ -952,6 +952,7 @@ body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-ban
   <label><input type="checkbox" data-engine="oceanhero"> Ocean</label>
   <label><input type="checkbox" data-engine="rapusia"> School Materials</label>
   <label><input type="checkbox" data-engine="gexsi"> Combined Efforts Gexsi</label>
+<label><input type="checkbox" data-engine="wwf">Animal Rescue</label>
   
   <button id="engineSelectAllBtn" type="button">Select all</button>
   <p class="engine-note">Applies to the Original theme's search redirect. Uncheck all but one to always use just that engine.</p>
@@ -1013,7 +1014,8 @@ const ENGINES = [
   { key:'ecosia',     label:'Ecosia',     build:x => 'https://www.ecosia.org/search?method=index&q=' + x },
   { key:'oceanhero',  label:'OceanHero',  build:x => 'https://oceanhero.today/web?q=' + x },
   { key:'rapusia',    label:'Rapusia',    build:x => 'https://rapusia.org/?q=' + x },
-  { key:'gexsi',      label:'Gexsi',      build:x => 'https://gexsi.com/search/?q=' + x + '#gsc.tab=0&gsc.q=' + x + '&gsc.page=1' }
+  { key:'gexsi',      label:'Gexsi',      build:x => 'https://gexsi.com/search/?q=' + x + '#gsc.tab=0&gsc.q=' + x + '&gsc.page=1' },
+{ key:'wwf',      label:'WWF',      build:x => 'https://panda-search.org/search/?q=' + x + '#gsc.tab=0&gsc.q=' + x + '&gsc.page=1' }
 ];
 const ALL_ENGINE_KEYS = ENGINES.map(e => e.key);
 
