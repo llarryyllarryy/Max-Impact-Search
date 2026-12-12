@@ -536,6 +536,7 @@ body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-ban
 .share-actions button[hidden]{ display:none; }
 #shareNote{ font-size:.74rem; color:var(--ink-soft); line-height:1.45; margin:12px 0 0; }
 #shareResetBtn{ background:none; border:none; color:var(--ink-soft); text-decoration:underline; cursor:pointer; font:inherit; font-size:.74rem; padding:0; margin-top:8px; }
+#shareResetBtn.confirming{ color:#d33; font-weight:600; }
 .wave-divider{ position:relative; height:70px; margin-top:-70px; overflow:hidden; pointer-events:none; z-index:2; }
 .wave-divider svg{ width:100%; height:100%; display:block; }
 .wave-divider path{ fill:var(--cream); }
@@ -1989,7 +1990,29 @@ function clickPress(event) {
   });
 
   resetBtn.addEventListener('click', () => {
-    if(!confirm('Reset your search counter to 0?')) return;
+    const RESET_LABEL = resetBtn.textContent;          // remembers "Reset counter"
+let resetArmed = false, resetTimer = null;
+function disarmReset(){                             // back to the normal look
+  resetArmed = false;
+  clearTimeout(resetTimer);
+  resetBtn.classList.remove('confirming');
+  resetBtn.textContent = RESET_LABEL;
+}
+resetBtn.addEventListener('click', () => {
+  if(!resetArmed){                                  // 1st tap: ask, don't reset
+    resetArmed = true;
+    resetBtn.classList.add('confirming');
+    resetBtn.textContent = 'Really reset to 0? Tap again to confirm';
+    resetTimer = setTimeout(disarmReset, 4000);     // gives up after 4 s
+    return;
+  }
+  disarmReset();                                    // 2nd tap: actually reset
+  try{ localStorage.removeItem('search_count'); }catch(e){}
+  document.dispatchEvent(new Event('searchcountchange'));   // updates the 🌱 badge
+  open();                                           // redraws the share image with 0
+});
+closeBtn.addEventListener('click', disarmReset);    // closing the modal cancels the prompt
+overlay.addEventListener('click', disarmReset);
     try{ localStorage.removeItem('search_count'); }catch(e){}
     document.dispatchEvent(new Event('searchcountchange'));
     open();
