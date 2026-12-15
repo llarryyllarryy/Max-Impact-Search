@@ -1041,6 +1041,29 @@ function getStorage(name){
   try{ return localStorage.getItem(name); }catch(e){ return null; }
 }
 
+const LEGACY_KNOWN_ENGINES = ['ecosia', 'oceanhero', 'rapusia'];
+(function syncEnginePrefs(){
+  try{
+    const raw = localStorage.getItem('engine_prefs');        // the visitor's saved ⚙ choices
+    const rawKnown = localStorage.getItem('engine_known');   // engines they were already offered
+    let known;
+    try{ known = JSON.parse(rawKnown); }catch(e){ known = null; }
+    if(!Array.isArray(known)) known = raw ? LEGACY_KNOWN_ENGINES.slice() : ALL_ENGINE_KEYS.slice();
+
+    if(raw){
+      let prefs;
+      try{ prefs = JSON.parse(raw); }catch(e){ prefs = null; }
+      if(Array.isArray(prefs)){
+        const fresh = ALL_ENGINE_KEYS.filter(k => !known.includes(k));       // never offered before
+        const merged = prefs.filter(k => ALL_ENGINE_KEYS.includes(k))        // drop removed engines
+                            .concat(fresh.filter(k => !prefs.includes(k)));  // tick the new ones
+        localStorage.setItem('engine_prefs', JSON.stringify(merged.length ? merged : ALL_ENGINE_KEYS));
+      }
+    }
+    localStorage.setItem('engine_known', JSON.stringify(ALL_ENGINE_KEYS));   // everything is "offered" now
+  }catch(e){ /* storage unavailable: getEnginePrefs() falls back to "all engines" anyway */ }
+})();
+
 (function initEngineSettings(){
   try{
     const settingsBtn = document.getElementById('engineSettingsBtn');
