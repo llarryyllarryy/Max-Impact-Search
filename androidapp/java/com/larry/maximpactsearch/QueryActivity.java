@@ -21,11 +21,7 @@ public class QueryActivity extends Activity {
     private static final boolean OPEN_ALL_ENGINES = false;
 
     private static final String[] ENGINES = {
-            "https://www.ecosia.org/search?method=index&q={q}",
-            "https://oceanhero.today/web?q={q}",
-            "https://rapusia.org/?q={q}",
-            "https://gexsi.com/search/?q={q}#gsc.tab=0&gsc.q={q}&gsc.page=1",
-            "https://ekoru.org/?q={q}"
+            "https://llarryyllarryy.github.io/Max-Impact-Search/index.html?search={q}"
     };
 
     private EditText input;
