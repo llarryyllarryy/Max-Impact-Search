@@ -1839,6 +1839,24 @@ function get(parameterName) {
   return result;
 }
 
+// ?number=N sets the personal search counter (e.g. .../index.html?number=42).
+// Only whole numbers 0-999999999 are accepted; anything else is ignored. The parameter is
+// removed from the address bar afterwards so a later reload doesn't reset the counter again.
+// This runs before ?search=, so "?number=10&search=test" ends up at 11.
+(function applyNumberParam(){
+  const raw = get("number");
+  if(raw === null) return;
+  const v = raw.trim();
+  if(/^\d{1,9}$/.test(v)){
+    try{ localStorage.setItem('search_count', String(parseInt(v, 10))); }catch(e){ /* storage unavailable */ }
+  }
+  try{
+    const url = new URL(location.href);
+    url.searchParams.delete('number');
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }catch(e){ /* old browser: leave the URL alone */ }
+})();
+
 if (get("search") != null){
   var encode = get("search");
   document.getElementById("searchInput").value = encode;
@@ -2020,34 +2038,32 @@ function clickPress(event) {
     }catch(e){ /* user cancelled */ }
   });
 
-  resetBtn.addEventListener('click', () => {
-    const RESET_LABEL = resetBtn.textContent;          // remembers "Reset counter"
-let resetArmed = false, resetTimer = null;
-function disarmReset(){                             // back to the normal look
-  resetArmed = false;
-  clearTimeout(resetTimer);
-  resetBtn.classList.remove('confirming');
-  resetBtn.textContent = RESET_LABEL;
-}
-resetBtn.addEventListener('click', () => {
-  if(!resetArmed){                                  // 1st tap: ask, don't reset
-    resetArmed = true;
-    resetBtn.classList.add('confirming');
-    resetBtn.textContent = 'Really reset to 0? Tap again to confirm';
-    resetTimer = setTimeout(disarmReset, 4000);     // gives up after 4 s
-    return;
+  // Two-step reset without confirm(): Android WebViews swallow confirm()/alert() dialogs
+  // (confirm() just returns false there), which made the link look dead. First click asks
+  // "Really reset?" in place, a second click within 4 seconds actually resets.
+  const RESET_LABEL = resetBtn.textContent;          // remembers "Reset counter"
+  let resetArmed = false, resetTimer = null;
+  function disarmReset(){                            // back to the normal look
+    resetArmed = false;
+    clearTimeout(resetTimer);
+    resetBtn.classList.remove('confirming');
+    resetBtn.textContent = RESET_LABEL;
   }
-  disarmReset();                                    // 2nd tap: actually reset
-  try{ localStorage.removeItem('search_count'); }catch(e){}
-  document.dispatchEvent(new Event('searchcountchange'));   // updates the 🌱 badge
-  open();                                           // redraws the share image with 0
-});
-closeBtn.addEventListener('click', disarmReset);    // closing the modal cancels the prompt
-overlay.addEventListener('click', disarmReset);
+  resetBtn.addEventListener('click', () => {
+    if(!resetArmed){                                 // 1st tap: ask, don't reset
+      resetArmed = true;
+      resetBtn.classList.add('confirming');
+      resetBtn.textContent = 'Really reset to 0? Tap again to confirm';
+      resetTimer = setTimeout(disarmReset, 4000);    // gives up after 4 s
+      return;
+    }
+    disarmReset();                                   // 2nd tap: actually reset
     try{ localStorage.removeItem('search_count'); }catch(e){}
-    document.dispatchEvent(new Event('searchcountchange'));
-    open();
+    document.dispatchEvent(new Event('searchcountchange'));   // updates the 🌱 badge
+    open();                                          // redraws the share image with 0
   });
+  closeBtn.addEventListener('click', disarmReset);   // closing the modal cancels the prompt
+  overlay.addEventListener('click', disarmReset);
 })();
 
 // ---- Voice search ----------------------------------------------------------
