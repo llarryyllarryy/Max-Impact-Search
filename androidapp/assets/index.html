@@ -4,13 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MaxImpactSearch — Search. Find. Donate.</title>
+<meta name="description" content="Free search tool that sends your searches to partner search engines funding trees, ocean cleanup, school materials and animal rescue.">
+<link rel="canonical" href="https://llarryyllarryy.github.io/Max-Impact-Search/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MaxImpactSearch — Search. Find. Donate.">
+<meta property="og:description" content="Free search tool that sends your searches to partner search engines funding trees, ocean cleanup, school materials and animal rescue.">
+<meta property="og:url" content="https://llarryyllarryy.github.io/Max-Impact-Search/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MaxImpactSearch","alternateName":"Max Impact Search","url":"https://llarryyllarryy.github.io/Max-Impact-Search/","description":"Free search tool that sends your searches to partner search engines funding trees, ocean cleanup, school materials and animal rescue.","applicationCategory":"BrowserApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0"},"sameAs":["https://github.com/llarryyllarryy/Max-Impact-Search","https://play.google.com/store/apps/details?id=com.larry.maximpactsearch","https://chromewebstore.google.com/detail/max-impact-search/gohinaobbiojikbamjlolgngdhlofndi","https://addons.mozilla.org/firefox/addon/max-impact-search/"]}</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-
-
 #cookie-notice{
   position:fixed; left:78px; bottom:20px; z-index:180;
   max-width:280px; background:var(--paper);
@@ -106,7 +112,6 @@ nav{
   padding:18px 5vw; background:rgba(247,244,236,0); backdrop-filter:blur(0px);
   transition:background .4s ease, backdrop-filter .4s ease, box-shadow .4s ease, padding .4s ease, top .4s cubic-bezier(.22,1,.36,1);
 }
-
 nav.scrolled{
   background:var(--paper); /* fallback for browsers without color-mix() */
   background:color-mix(in srgb, var(--paper) 88%, transparent);
@@ -489,48 +494,7 @@ body[data-theme="original"] #fireflies, body[data-theme="original"] #cursor-glow
   z-index:250; white-space:nowrap;
 }
 #toast.show{ opacity:1; transform:translate(-50%, 0); }
-/* personal search counter sits where the visitor pill used to be; the visitor pill (only with ?visitor) moves below it */
-#search-counter{
-  position:fixed; top:76px; right:16px; z-index:150; cursor:pointer;
-  background:var(--paper); color:var(--ink-soft); border:1px solid var(--line);
-  padding:6px 14px; border-radius:100px; font-size:.76rem; font-family:'Space Mono', monospace;
-  box-shadow:0 8px 18px rgba(0,0,0,.1);
-  opacity:0; transform:translateY(-8px); transition:opacity .4s ease, transform .4s ease, border-color .2s ease;
-  -webkit-appearance:none; appearance:none;
-}
-#search-counter.show{ opacity:1; transform:translateY(0); }
-#search-counter:hover{ border-color:var(--gold); }
-body.android-banner-visible #search-counter{ top:calc(76px + var(--android-banner-height, 0px)); }
-#visitor-counter{ top:120px !important; }
-body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-banner-height, 0px)) !important; }
-#shareOverlay{
-  position:fixed; inset:0; z-index:254; background:rgba(0,0,0,.45);
-  opacity:0; pointer-events:none; transition:opacity .25s ease;
-}
-#shareOverlay.open{ opacity:1; pointer-events:auto; }
-#sharePanel{
-  position:fixed; z-index:255; width:400px; max-width:92vw; max-height:94vh; overflow:auto; left:50%; top:50%;
-  transform:translate(-50%,-46%) scale(.96); background:var(--paper); border:1px solid var(--line);
-  border-radius:16px; box-shadow:0 24px 60px rgba(0,0,0,.3); padding:20px 22px;
-  opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
-}
-#sharePanel.open{ opacity:1; transform:translate(-50%,-50%) scale(1); pointer-events:auto; }
-#sharePanel .share-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-#sharePanel .share-title{ font-size:1.05rem; font-weight:700; color:var(--ink); margin:0; }
-#sharePanel .share-close{ background:none; border:none; font-size:17px; cursor:pointer; color:var(--ink-soft); padding:4px; }
-#shareCanvas{ width:100%; height:auto; aspect-ratio:1/1; border-radius:12px; display:block; background:#1B4332; }
-.share-actions{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
-.share-actions button{
-  flex:1; min-width:120px; background:var(--forest); color:#fff !important; border:none; border-radius:10px;
-  padding:11px 14px; font-size:.84rem; font-weight:600; cursor:pointer; transition:opacity .2s ease;
-  -webkit-appearance:none; appearance:none;
-}
-.share-actions button:hover{ opacity:.88; }
-.share-actions button:disabled{ opacity:.45; cursor:not-allowed; }
-.share-actions button[hidden]{ display:none; }
-#shareNote{ font-size:.74rem; color:var(--ink-soft); line-height:1.45; margin:12px 0 0; }
-#shareResetBtn{ background:none; border:none; color:var(--ink-soft); text-decoration:underline; cursor:pointer; font:inherit; font-size:.74rem; padding:0; margin-top:8px; }
-#shareResetBtn.confirming{ color:#d33; font-weight:600; }
+#visitor-counter{ top:76px !important; }
 .wave-divider{ position:relative; height:70px; margin-top:-70px; overflow:hidden; pointer-events:none; z-index:2; }
 .wave-divider svg{ width:100%; height:100%; display:block; }
 .wave-divider path{ fill:var(--cream); }
@@ -590,6 +554,39 @@ body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-ban
 #engineSelectAllBtn:hover{ border-color:var(--forest); color:var(--forest); background:none; }
 @media (max-width:880px){ #engineSettingsPanel{ position:fixed; top:auto; bottom:20px; left:16px; right:16px; width:auto; } }
 
+/* ---------- Eco Friendly AI (question box, answered by Viro via the Apps Script web app) ---------- */
+.eco-ai{ margin-top:18px; width:100%; }
+.eco-ai-btn{
+  display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+  background:var(--paper); color:var(--ink) !important; border:1.5px solid var(--line); border-radius:100px;
+  padding:10px 20px; font-family:'Work Sans','Inter',sans-serif; font-size:.9rem; font-weight:600;
+  transition:border-color .25s ease, transform .2s ease, box-shadow .25s ease;
+  -webkit-appearance:none; appearance:none;
+}
+.eco-ai-btn:hover{ border-color:var(--gold); transform:translateY(-2px); box-shadow:0 10px 22px rgba(0,0,0,.1); }
+.eco-ai-btn .eco-ai-arrow{ display:inline-block; transition:transform .3s ease; font-size:.7rem; }
+.eco-ai-btn[aria-expanded="true"] .eco-ai-arrow{ transform:rotate(180deg); }
+.eco-ai-panel{
+  max-height:0; overflow:hidden; opacity:0; margin-top:0;
+  border:0 solid var(--line); border-radius:16px; background:var(--paper); text-align:left;
+  transition:max-height .5s cubic-bezier(.22,1,.36,1), opacity .35s ease, margin-top .35s ease;
+}
+.eco-ai-panel.open{ max-height:640px; opacity:1; margin-top:14px; border-width:1px; box-shadow:0 18px 40px rgba(0,0,0,.14); }
+.eco-ai-bar{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border-bottom:1px solid var(--line); font-size:.78rem; color:var(--ink-soft); }
+.eco-ai-bar a{ color:var(--ink) !important; text-decoration:underline; }
+.eco-ai-bar button{ background:none; border:none; cursor:pointer; color:var(--ink-soft); font-size:15px; padding:2px 6px; }
+.eco-ai-form{ display:flex; gap:8px; padding:12px 14px; }
+.eco-ai-input{ flex:1; min-width:0; background:var(--cream) !important; color:var(--ink) !important; border:1px solid var(--line) !important; border-radius:100px; padding:10px 16px; font-family:'Work Sans','Inter',sans-serif; font-size:.92rem; outline:none; }
+.eco-ai-input:focus{ border-color:var(--gold) !important; }
+.eco-ai-ask{ background:var(--forest); color:#fff !important; border:none; border-radius:100px; padding:10px 20px; font-weight:600; font-size:.88rem; cursor:pointer; -webkit-appearance:none; appearance:none; }
+.eco-ai-ask:disabled{ opacity:.55; cursor:progress; }
+.eco-ai-answer{ margin:0 14px 12px; padding:12px 14px; border-radius:12px; background:var(--cream); color:var(--ink); font-size:.9rem; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; max-height:380px; overflow-y:auto; }
+.eco-ai-answer[hidden]{ display:none; }
+.eco-ai-answer.error{ color:#b42318; }
+.eco-ai-answer.loading{ color:var(--ink-soft); font-style:italic; }
+.eco-ai-note{ margin:0; padding:8px 14px 10px; font-size:.7rem; color:var(--ink-soft); line-height:1.4; border-top:1px solid var(--line); }
+@media (max-width:600px){ .eco-ai-panel.open{ max-height:90vh; } .eco-ai-form{ flex-direction:column; } .eco-ai-ask{ width:100%; } }
+
 /* ---------- Recent searches (localStorage only) ---------- */
 #recentSearchesPanel{
   position:fixed; z-index:235; width:280px; max-width:90vw;
@@ -622,12 +619,6 @@ body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-ban
   font-size:.68rem; color:var(--ink-soft); margin-top:8px; padding-top:8px;
   border-top:1px solid var(--line); line-height:1.4;
 }
-.app-icon{ font-size:24px; }
-.app-copy{ flex:1; min-width:0; display:flex; flex-direction:column; }
-.app-copy strong{ font-size:.9rem; }
-.app-copy span{ font-size:.78rem; color:var(--ink-soft); }
-.app-get{ background:var(--forest); color:var(--paper); padding:8px 16px; border-radius:100px; font-size:.82rem; font-weight:600; text-decoration:none; white-space:nowrap; }
-.app-close{ background:none; border:none; font-size:20px; cursor:pointer; color:var(--ink-soft); padding:4px 8px; line-height:1; }
 </style>
 </head>
 <body>
@@ -658,7 +649,6 @@ body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-ban
     </button>
   </div>
 </nav>
-
 
 <div id="mobile-menu">
   <a href="#hero" data-target="hero">Homepage</a>
@@ -701,6 +691,18 @@ body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-ban
       <button onclick="javascript:open5()" type="submit" class="ripple-btn">Search</button>
     </form>
     <div class="subnote">All ad revenue is donated to charity organizations. 🌍</div>
+    <div class="eco-ai">
+      <button type="button" class="eco-ai-btn" aria-expanded="false">🌿 Eco Friendly AI <span class="eco-ai-arrow">▼</span></button>
+      <div class="eco-ai-panel" role="region" aria-label="Eco Friendly AI">
+        <div class="eco-ai-bar"><span>Eco Friendly AI · powered by <a href="https://www.viro.app/" target="_blank" rel="noopener noreferrer">Viro</a></span><button type="button" class="eco-ai-close" aria-label="Close">✕</button></div>
+        <form class="eco-ai-form" autocomplete="off">
+          <input type="text" class="eco-ai-input" maxlength="300" placeholder="Ask anything…" aria-label="Your question">
+          <button type="submit" class="eco-ai-ask">Ask</button>
+        </form>
+        <div class="eco-ai-answer" role="status" aria-live="polite" hidden></div>
+        <p class="eco-ai-note">Your question is sent through our server script to Viro AI (viro.app) to get an answer. Please don't type personal data. Answers are generated by AI and can be wrong.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -791,7 +793,7 @@ body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-ban
       </div>
       <div class="stat">
         <svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="45"/><circle class="ring-fg" cx="50" cy="50" r="45"/></svg>
-        <div class="num" data-target="5">0</div><div class="label">core causes supported</div>
+        <div class="num" data-target="5">5</div><div class="label">core causes supported</div>
       </div>
     </div>
   </div>
@@ -838,6 +840,20 @@ body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-ban
         </button>
       </div>
       <p class="text-sm mt-4 opacity-80">All Adrevenue will be sponsored to charity Organizations</p>
+      <div class="max-w-lg mx-auto">
+      <div class="eco-ai">
+      <button type="button" class="eco-ai-btn" aria-expanded="false">🌿 Eco Friendly AI <span class="eco-ai-arrow">▼</span></button>
+      <div class="eco-ai-panel" role="region" aria-label="Eco Friendly AI">
+        <div class="eco-ai-bar"><span>Eco Friendly AI · powered by <a href="https://www.viro.app/" target="_blank" rel="noopener noreferrer">Viro</a></span><button type="button" class="eco-ai-close" aria-label="Close">✕</button></div>
+        <form class="eco-ai-form" autocomplete="off">
+          <input type="text" class="eco-ai-input" maxlength="300" placeholder="Ask anything…" aria-label="Your question">
+          <button type="submit" class="eco-ai-ask">Ask</button>
+        </form>
+        <div class="eco-ai-answer" role="status" aria-live="polite" hidden></div>
+        <p class="eco-ai-note">Your question is sent through our server script to Viro AI (viro.app) to get an answer. Please don't type personal data. Answers are generated by AI and can be wrong.</p>
+      </div>
+    </div>
+      </div>
     </div>
   </section>
 
@@ -886,7 +902,7 @@ body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-ban
         <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 flex flex-col items-center text-center transition duration-300 hover:shadow-lg">
           <img src="https://placehold.co/100x100/A78BFA/FFFFFF?text=Environmental" alt="Umweltschutz-Icon" class="w-24 h-24 mb-4 rounded-full object-cover">
           <h4 class="text-xl font-semibold text-gray-800 mb-2">Environmental Protection</h4>
-          <p class="text-gray-600 text-sm">Support of Projects to <a href="https://de.blog.ecosia.org/ecosia-finanzberichte-baumplanzbelege/" target="_blank">rebuild forests</a> and <a href="https://oceanhero.today/about-us/certificates" target="_blank">Ocean Rescue</a> as well as <a href="https://www.lilo.org/les-projets" target="_blank">various other causes</p>
+          <p class="text-gray-600 text-sm">Support of Projects to <a href="https://de.blog.ecosia.org/ecosia-finanzberichte-baumplanzbelege/" target="_blank">rebuild forests</a> and <a href="https://oceanhero.today/about-us/certificates" target="_blank">Ocean Rescue</a> as well as <a href="https://www.lilo.org/les-projets" target="_blank">various other causes</a></p>
         </div>
         <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 flex flex-col items-center text-center transition duration-300 hover:shadow-lg">
           <img src="https://placehold.co/100x100/60A5FA/FFFFFF?text=Education" alt="Bildungs-Icon" class="w-24 h-24 mb-4 rounded-full object-cover">
@@ -952,10 +968,8 @@ body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-ban
   <label><input type="checkbox" data-engine="ecosia"> Forests</label>
   <label><input type="checkbox" data-engine="oceanhero"> Ocean</label>
   <label><input type="checkbox" data-engine="rapusia"> School Materials</label>
-<label><input type="checkbox" data-engine="lilo">Combined Efforts Lilo</label>
+  <label><input type="checkbox" data-engine="lilo">Combined Efforts Lilo</label>
 <label><input type="checkbox" data-engine="dogdog">Animal Rescue</label>
-
-
   
   <button id="engineSelectAllBtn" type="button">Select all</button>
   <p class="engine-note">Applies to the Original theme's search redirect. Uncheck all but one to always use just that engine.</p>
@@ -975,20 +989,6 @@ body.android-banner-visible #visitor-counter{ top:calc(120px + var(--android-ban
   <button id="cookieNoticeDismiss">Got it</button>
 </div>
 
-<div id="shareOverlay"></div>
-<div id="sharePanel" role="dialog" aria-label="Your impact">
-  <div class="share-header">
-    <p class="share-title">Your impact 🌱</p>
-    <button type="button" id="shareCloseBtn" class="share-close" aria-label="Close">✕</button>
-  </div>
-  <canvas id="shareCanvas" width="1080" height="1080"></canvas>
-  <div class="share-actions">
-    <button type="button" id="shareDownloadBtn">Download image</button>
-    <button type="button" id="shareShareBtn" hidden>Share…</button>
-  </div>
-  <p id="shareNote"></p>
-  <button type="button" id="shareResetBtn">Reset counter</button>
-</div>
 <div id="howToOverlay"></div>
 <div id="howToPanel">
   <div class="howto-header">
@@ -1019,6 +1019,7 @@ const ENGINES = [
   { key:'rapusia',    label:'Rapusia',    build:x => 'https://rapusia.org/?q=' + x },
 { key:'lilo',      label:'Lilo',      build:x => 'https://search.lilo.org/?q=' + x + '&t=web&locale=en_US&l=en' },
 { key:'dogdog',      label:'DogDog',      build:x => 'https://search.yahoo.com/yhs/search?hspart=goodsearch&hsimp=yhs-dogdog&p=' + x } 
+
 ];
 const ALL_ENGINE_KEYS = ENGINES.map(e => e.key);
 
@@ -1208,8 +1209,6 @@ const LEGACY_KNOWN_ENGINES = ['ecosia', 'oceanhero', 'rapusia'];
     console.error('How-to panel failed to initialize:', err);
   }
 })();
-
-
 
 const introVeil = document.getElementById('intro-veil');
 setTimeout(() => introVeil && introVeil.remove(), 1600);
@@ -1821,12 +1820,10 @@ function open5() {
 
   const term = input.value.trim();
   recordSearchHistory(term);
-  try{ localStorage.setItem('search_count', String((parseInt(localStorage.getItem('search_count') || '0', 10) || 0) + 1)); }catch(e){ /* storage unavailable */ }
-  document.dispatchEvent(new Event('searchcountchange'));
   const x = encodeURIComponent(term);
   const candidates = buildEngineLinks(x);
   const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-  window.open(chosen.url, '_blank');
+  window.open(chosen.url, '_self');
   input.value = '';
 }
 
@@ -1835,176 +1832,88 @@ function clickPress(event) {
 }
 
 
-// ---- Search counter + shareable "impact" image ------------------------------
-// Counts searches made from this browser (localStorage only, never sent anywhere),
-// shows them in the pill at the top right, and turns the number into a PNG
-// ("I made N searches that donated to good deeds") the visitor can download/share.
-(function initImpactShare(){
-  const SITE_LABEL = 'llarryyllarryy.github.io/Max-Impact-Search';
-  const getCount = () => { try{ return parseInt(localStorage.getItem('search_count') || '0', 10) || 0; }catch(e){ return 0; } };
-  const word = n => n === 1 ? 'search' : 'searches';
-
-  const badge = document.createElement('button');
-  badge.type = 'button';
-  badge.id = 'search-counter';
-  badge.title = 'Click to create a shareable image of your impact';
-  document.body.appendChild(badge);
-  function renderBadge(){
-    badge.textContent = '🌱 ' + getCount() + ' ' + word(getCount());
+// ---- Eco Friendly AI: question box// ---- Eco Friendly AI: question box in an expandable dropdown ----------------
+// The question goes to the Google Apps Script web app (same URL as the visitor counter, taken
+// from the <script data-endpoint> tag) as ?ask=..., and the script asks Viro. The Viro API key
+// lives only in the script's properties, never on this page. Nothing is sent until the visitor
+// presses "Ask". The answer is shown as plain text (never as HTML).
+(function initEcoAi(){
+  const ERRORS = {
+    'limit': 'The daily question limit has been reached. Please try again tomorrow.',
+    'not configured': 'This feature is not set up yet.',
+    'empty question': 'Please type a question first.'
+  };
+  function endpoint(){
+    const tag = document.querySelector('script[data-endpoint]');
+    return tag ? tag.dataset.endpoint : '';
   }
-  renderBadge();
-  requestAnimationFrame(() => badge.classList.add('show'));
-  document.addEventListener('searchcountchange', renderBadge);
-
-  const overlay = document.getElementById('shareOverlay');
-  const panel = document.getElementById('sharePanel');
-  const canvas = document.getElementById('shareCanvas');
-  const dlBtn = document.getElementById('shareDownloadBtn');
-  const shBtn = document.getElementById('shareShareBtn');
-  const resetBtn = document.getElementById('shareResetBtn');
-  const closeBtn = document.getElementById('shareCloseBtn');
-  const note = document.getElementById('shareNote');
-  if(!overlay || !panel || !canvas) return;
-
-  function drawImage(n){
-    const S = 1080, ctx = canvas.getContext('2d');
-    canvas.width = S; canvas.height = S;
-    const g = ctx.createLinearGradient(0, 0, S, S);
-    g.addColorStop(0, '#1B4332'); g.addColorStop(1, '#2D6A4F');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
-    // soft decorative circles
-    ctx.fillStyle = 'rgba(232,163,61,.16)';
-    ctx.beginPath(); ctx.arc(S - 90, 120, 260, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.06)';
-    ctx.beginPath(); ctx.arc(60, S - 80, 330, 0, Math.PI * 2); ctx.fill();
-
-    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    const serif = "Fraunces, Georgia, 'Times New Roman', serif";
-    const sans = "'Work Sans', 'Segoe UI', Arial, sans-serif";
-    const mono = "'Space Mono', 'Courier New', monospace";
-
-    ctx.fillStyle = '#E8A33D';
-    ctx.font = '700 34px ' + mono;
-    if('letterSpacing' in ctx) ctx.letterSpacing = '6px';
-    ctx.fillText('MAXIMPACTSEARCH', S / 2, 130);
-    if('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-
-    ctx.font = '140px ' + sans;           // emoji
-    ctx.fillText('🌍', S / 2, 330);
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '500 64px ' + serif;
-    ctx.fillText('I made', S / 2, 440);
-
-    // big number, shrunk until it fits the width
-    const numText = String(n);
-    let size = 300;
-    ctx.font = '700 ' + size + 'px ' + serif;
-    while(ctx.measureText(numText).width > 880 && size > 80){ size -= 10; ctx.font = '700 ' + size + 'px ' + serif; }
-    ctx.fillStyle = '#F6C26B';
-    ctx.fillText(numText, S / 2, 440 + 40 + size * 0.78);
-
-    const y = 440 + 40 + size * 0.78 + 90;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '500 66px ' + serif;
-    ctx.fillText(word(n) + ' that donated', S / 2, y);
-    ctx.fillText('to good deeds 🌱', S / 2, y + 84);
-
-    ctx.fillStyle = 'rgba(255,255,255,.75)';
-    ctx.font = '500 30px ' + sans;
-    ctx.fillText('Search & donate at ' + SITE_LABEL, S / 2, S - 70);
+  // fetch first; if the browser/WebView blocks it, fall back to a JSONP <script> tag
+  function callAsk(question){
+    const base = endpoint();
+    if(!base) return Promise.reject(new Error('no endpoint'));
+    const url = base + (base.indexOf('?') === -1 ? '?' : '&') + 'ask=' + encodeURIComponent(question);
+    return fetch(url, { referrerPolicy:'no-referrer' })
+      .then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(() => new Promise((resolve, reject) => {
+        const cb = '__ecoAi' + Date.now();
+        const tag = document.createElement('script');
+        const done = () => { delete window[cb]; tag.remove(); clearTimeout(timer); };
+        const timer = setTimeout(() => { done(); reject(new Error('timeout')); }, 25000);
+        window[cb] = data => { done(); resolve(data); };
+        tag.onerror = () => { done(); reject(new Error('network')); };
+        tag.src = url + '&callback=' + cb;
+        document.head.appendChild(tag);
+      }));
   }
 
-  function toBlob(){ return new Promise(res => canvas.toBlob(res, 'image/png')); }
+  document.querySelectorAll('.eco-ai').forEach(box => {
+    const btn = box.querySelector('.eco-ai-btn');
+    const panel = box.querySelector('.eco-ai-panel');
+    const form = box.querySelector('.eco-ai-form');
+    const input = box.querySelector('.eco-ai-input');
+    const askBtn = box.querySelector('.eco-ai-ask');
+    const out = box.querySelector('.eco-ai-answer');
+    const closeBtn = box.querySelector('.eco-ai-close');
+    if(!btn || !panel || !form || !input || !out) return;
 
-  // Android app: WebViews ignore blob: downloads and have no share sheet, so the image
-  // is handed to the app (window.AndroidShare, see ShareBridge.java) as plain base64.
-  const nativeShare = !!(window.AndroidShare && window.AndroidShare.saveImage && window.AndroidShare.shareImage);
-  const toBase64 = () => canvas.toDataURL('image/png').split(',')[1];
-  const shareText = n => 'I made ' + n + ' ' + word(n) + ' that donated to good deeds 🌱 ' + SITE_LABEL;
-
-  async function open(){
-    const n = getCount();
-    try{ await Promise.all([document.fonts.load('700 200px Fraunces'), document.fonts.load('500 40px Fraunces'), document.fonts.load('700 30px "Space Mono"'), document.fonts.load('500 30px "Work Sans"')]); }catch(e){}
-    drawImage(n);
-    dlBtn.disabled = shBtn.disabled = n === 0;
-    note.textContent = n === 0 ? 'Make your first search and your image will show your impact.' :
-      'Counted only in this browser — stored on your device, never sent anywhere.';
-    overlay.classList.add('open'); panel.classList.add('open');
-  }
-  function close(){ overlay.classList.remove('open'); panel.classList.remove('open'); }
-
-  badge.addEventListener('click', open);
-  overlay.addEventListener('click', close);
-  closeBtn.addEventListener('click', close);
-  document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
-
-  dlBtn.addEventListener('click', async () => {
-    if(nativeShare){
-      try{ AndroidShare.saveImage(toBase64(), 'maximpactsearch-impact'); }
-      catch(e){ console.error('AndroidShare.saveImage failed:', e); }
-      return;
+    function show(text, cls){
+      out.hidden = false;
+      out.className = 'eco-ai-answer' + (cls ? ' ' + cls : '');
+      out.textContent = text;
     }
-    const blob = await toBlob();
-    if(!blob) return;
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'maximpactsearch-impact.png';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-  });
-
-  // Share sheet (mobile browsers): only offered where files can be shared
-  async function canShareFiles(){
-    if(!navigator.canShare || !navigator.share) return false;
-    try{ return navigator.canShare({ files: [new File([new Blob()], 'x.png', { type: 'image/png' })] }); }catch(e){ return false; }
-  }
-  if(nativeShare) shBtn.hidden = false;
-  else canShareFiles().then(ok => { shBtn.hidden = !ok; });
-  shBtn.addEventListener('click', async () => {
-    if(nativeShare){
-      try{ AndroidShare.shareImage(toBase64(), shareText(getCount())); }
-      catch(e){ console.error('AndroidShare.shareImage failed:', e); }
-      return;
+    function setOpen(open){
+      panel.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      if(open){
+        setTimeout(() => input.focus({ preventScroll:true }), 300);
+        setTimeout(() => panel.scrollIntoView({ behavior: animationsDisabled ? 'auto' : 'smooth', block:'nearest' }), 250);
+      }
     }
-    const blob = await toBlob();
-    if(!blob) return;
-    const n = getCount();
-    try{
-      await navigator.share({
-        files: [new File([blob], 'maximpactsearch-impact.png', { type: 'image/png' })],
-        text: shareText(n)
-      });
-    }catch(e){ /* user cancelled */ }
-  });
+    btn.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+    if(closeBtn) closeBtn.addEventListener('click', () => { setOpen(false); btn.focus(); });
 
-  resetBtn.addEventListener('click', () => {
-   const RESET_LABEL = resetBtn.textContent;          // remembers "Reset counter"
-let resetArmed = false, resetTimer = null;
-function disarmReset(){                             // back to the normal look
-  resetArmed = false;
-  clearTimeout(resetTimer);
-  resetBtn.classList.remove('confirming');
-  resetBtn.textContent = RESET_LABEL;
-}
-resetBtn.addEventListener('click', () => {
-  if(!resetArmed){                                  // 1st tap: ask, don't reset
-    resetArmed = true;
-    resetBtn.classList.add('confirming');
-    resetBtn.textContent = 'Really reset to 0? Tap again to confirm';
-    resetTimer = setTimeout(disarmReset, 4000);     // gives up after 4 s
-    return;
-  }
-  disarmReset();                                    // 2nd tap: actually reset
-  try{ localStorage.removeItem('search_count'); }catch(e){}
-  document.dispatchEvent(new Event('searchcountchange'));   // updates the 🌱 badge
-  open();                                           // redraws the share image with 0
-});
-closeBtn.addEventListener('click', disarmReset);    // closing the modal cancels the prompt
-overlay.addEventListener('click', disarmReset);
-    try{ localStorage.removeItem('search_count'); }catch(e){}
-    document.dispatchEvent(new Event('searchcountchange'));
-    open();
+    let busy = false;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if(!q || busy) { if(!q) show(ERRORS['empty question'], 'error'); return; }
+      busy = true; askBtn.disabled = true;
+      show('Thinking…', 'loading');
+      try{
+        const data = await callAsk(q);
+        if(data && typeof data.answer === 'string' && data.answer){
+          show(data.answer);
+        } else {
+          const code = data && data.error;
+          show(ERRORS[code] || 'Sorry, no answer right now. Please try again later.', 'error');
+        }
+      }catch(err){
+        console.warn('Eco Friendly AI failed:', err);
+        show('Could not reach the answer service. Check your connection and try again.', 'error');
+      }finally{
+        busy = false; askBtn.disabled = false;
+      }
+    });
   });
 })();
 
@@ -2049,6 +1958,9 @@ overlay.addEventListener('click', disarmReset);
     setField('', text);
     if(!text) return;
     getActiveSearchInput().value = text;
+    // also fill the Eco Friendly AI question fields (both designs), so the same
+    // recording can be used for a normal search or to ask the AI
+    document.querySelectorAll('.eco-ai-input').forEach(i => { i.value = text; });
     if(AUTO_SEARCH) open5();
     else getActiveSearchInput().focus();
   }
@@ -2236,5 +2148,6 @@ overlay.addEventListener('click', disarmReset);
 
 </script>
 
+<script src="visitor-counter.js" defer data-endpoint="https://script.google.com/macros/s/AKfycby3xsQj-a8afXTx3lscpWd2gjQ1v3tZ2E5LxJTV51w6S8ljOajDkYN3ujQG250uBWsA/exec"></script>
 </body>
 </html>
