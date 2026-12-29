@@ -1823,7 +1823,7 @@ function open5() {
   const x = encodeURIComponent(term);
   const candidates = buildEngineLinks(x);
   const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-  window.open(chosen.url, '_self');
+  window.open(chosen.url, '_blank');
   input.value = '';
 }
 
